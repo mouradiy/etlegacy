@@ -281,6 +281,12 @@ static ID_INLINE float idSqrt(float x)
 
 #endif // defined(__APPLE__)
 
+//======================= EMSCRIPTEN DEFINES ============================
+
+#ifdef __EMSCRIPTEN__
+#define CPUSTRING   "web-wasm32"
+#endif
+
 //======================= LINUX DEFINES =================================
 
 // the mac compiler can't handle >32k of locals, so we

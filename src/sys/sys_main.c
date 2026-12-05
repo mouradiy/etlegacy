@@ -1288,12 +1288,30 @@ void Sys_SetUpConsoleAndSignals(void)
 /**
  * @brief Main game loop
  */
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+
+/**
+ * @brief One engine frame per browser animation frame. The browser owns the
+ * main loop, so we must return to it every frame instead of looping forever.
+ */
+static void Sys_BrowserFrame(void)
+{
+	Com_Frame();
+}
+#endif
+
 static int Sys_GameLoop(void)
 {
 	int return_code = EXIT_SUCCESS;
 #ifdef ETLEGACY_DEBUG
 	int startTime, endTime, totalMsec, countMsec;
 	totalMsec = countMsec = 0;
+#endif
+
+#ifdef __EMSCRIPTEN__
+	// 0 fps = drive the loop from requestAnimationFrame; 1 = never return here
+	emscripten_set_main_loop(Sys_BrowserFrame, 0, 1);
 #endif
 
 #ifdef __clang__

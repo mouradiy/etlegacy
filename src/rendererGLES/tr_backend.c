@@ -601,8 +601,11 @@ void RB_BeginDrawingView(void)
 		plane2[3] = DotProduct(plane, backEnd.viewParms.orientation.origin) - plane[3];
 
 		glLoadMatrixf(s_flipMatrix);
+#ifndef __EMSCRIPTEN__
+		// WebGL has no user clip planes (TODO: emulate in the shader for mirrors/portals)
 		glClipPlanef(GL_CLIP_PLANE0, plane2);
 		glEnable(GL_CLIP_PLANE0);
+#endif
 	}
 	else
 	{

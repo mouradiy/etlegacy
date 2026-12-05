@@ -341,6 +341,22 @@ if(UNIX AND ETL_64BITS)
 	set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 endif()
 
+# Browser build: the engine is a WebAssembly main module and the mods
+# (cgame, ui, qagame) are WebAssembly side modules loaded with dlopen()
+if(EMSCRIPTEN)
+	set(ARCH "wasm32")
+	set(LIB_SUFFIX ".mp.")
+	set(BIN_SUFFIX "")
+	set(BIN_DESCRIBE "(WebAssembly)")
+	set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+	set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
+	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
+	set(CMAKE_SHARED_MODULE_SUFFIX ".wasm")
+	set(CMAKE_SHARED_LIBRARY_SUFFIX ".wasm")
+	set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} -sSIDE_MODULE=1")
+	set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -sSIDE_MODULE=1")
+endif()
+
 # summary
 message(STATUS "System: ${CMAKE_SYSTEM} (${ETLEGACY_SYSTEM_PROCESSOR})")
 message(STATUS "Lib arch: ${CMAKE_LIBRARY_ARCHITECTURE}")

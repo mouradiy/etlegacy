@@ -82,6 +82,21 @@ endif()
 
 target_compile_definitions(etl PRIVATE ETL_CLIENT=1)
 
+if(EMSCRIPTEN)
+	set_target_properties(etl PROPERTIES SUFFIX ".js")
+	target_link_options(etl PRIVATE
+		-sMAIN_MODULE=1
+		-sALLOW_MEMORY_GROWTH=1
+		-sINITIAL_MEMORY=256MB
+		-sSTACK_SIZE=8MB
+		-sFORCE_FILESYSTEM=1
+		-sEXIT_RUNTIME=0
+		-sINVOKE_RUN=0
+		-sEXPORTED_RUNTIME_METHODS=FS,callMain,ENV
+		-lidbfs.js
+	)
+endif()
+
 if(MSVC AND NOT EXISTS ${CMAKE_CURRENT_BINARY_DIR}/etl.vcxproj.user)
 	configure_file(${PROJECT_SOURCE_DIR}/cmake/vs2013.vcxproj.user.in ${CMAKE_CURRENT_BINARY_DIR}/etl.vcxproj.user @ONLY)
 endif()
