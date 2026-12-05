@@ -92,6 +92,9 @@ async function main() {
     noInitialRun: true,
     print: log,
     printErr: log,
+    // The engine polls its text console on stdin; without this Emscripten
+    // would answer every read with a window.prompt() popup.
+    stdin: () => null,
     locateFile: (p) => p,
     onAbort: (what) => status('The game crashed: ' + what),
   };
@@ -128,6 +131,7 @@ async function main() {
   const args = [
     '+set', 'fs_basepath', BASEPATH,
     '+set', 'fs_homepath', HOMEPATH,
+    '+set', 'ttycon', '0',
     '+set', 'r_mode', '-2',          // use the canvas/desktop size
     '+set', 'r_fullscreen', '0',
     '+set', 'com_hunkmegs', '256',
