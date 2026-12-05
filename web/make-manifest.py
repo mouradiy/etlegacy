@@ -3,7 +3,8 @@
 
 Usage: make-manifest.py <webroot>
 Scans <webroot>/etmain and <webroot>/legacy (and any other mod folders listed
-below) for .pk3 files. Files larger than PART_SIZE are split into
+below) for .pk3 files (and .wasm mod libraries such as qagame, needed for offline
+play with a local server). Files larger than PART_SIZE are split into
 <name>.partNNN files next to the original, which is then left out of the
 manifest. Run it again whenever game files change.
 """
@@ -21,7 +22,7 @@ for d in DIRS:
     if not os.path.isdir(full):
         continue
     for name in sorted(os.listdir(full)):
-        if not name.lower().endswith('.pk3'):
+        if not name.lower().endswith(('.pk3', '.wasm')):
             continue
         rel = f'{d}/{name}'
         size = os.path.getsize(os.path.join(full, name))

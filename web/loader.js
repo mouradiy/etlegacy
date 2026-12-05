@@ -11,6 +11,7 @@ const showLog = params.has('log');
 const $ = (id) => document.getElementById(id);
 const logEl = $('log');
 function log(line) {
+  line = String(line).replace(/\x1b\[[0-9;]*m/g, '');
   console.log(line);
   if (showLog) {
     logEl.textContent += line + '\n';
@@ -134,6 +135,9 @@ async function main() {
   for (const [k, v] of params) if (k.startsWith('set.')) args.push('+set', k.slice(4), v);
   if (params.has('map')) args.push('+devmap', params.get('map'));
   Module.callMain(args);
+
+  // Console commands from the page, e.g. window.etl.command('connect example.com')
+  window.etl = { command: (text) => Module.ccall('etl_command', null, ['string'], [text]) };
 }
 
 main().catch((e) => { status('Error: ' + e.message); log(e.stack || String(e)); });

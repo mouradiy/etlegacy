@@ -1299,6 +1299,15 @@ static void Sys_BrowserFrame(void)
 {
 	Com_Frame();
 }
+
+/**
+ * @brief Lets the web page queue console commands, e.g. Module.ccall('etl_command', null, ['string'], ['connect host'])
+ */
+EMSCRIPTEN_KEEPALIVE void etl_command(const char *text)
+{
+	Cbuf_AddText(text);
+	Cbuf_AddText("\n");
+}
 #endif
 
 static int Sys_GameLoop(void)
