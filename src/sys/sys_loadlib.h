@@ -44,6 +44,14 @@ void *Sys_LoadLibrary(const char *library);
 #    define Sys_UnloadLibrary(h)     FreeLibrary((HMODULE)h)
 #    define Sys_LoadFunction(h, fn)   (void *)GetProcAddress((HMODULE)h, fn)
 #    define Sys_LibraryError()   "unknown"
+#elif defined(__EMSCRIPTEN__)
+#    include <dlfcn.h>
+// Emscripten never really unloads a side module and hands back the old instance
+// (with its old globals) when the same path is opened again, see sys_main.c
+void *Sys_LoadLibrary(const char *library);
+#    define Sys_UnloadLibrary(h)     dlclose(h)
+#    define Sys_LoadFunction(h, fn)   dlsym(h, fn)
+#    define Sys_LibraryError()   dlerror()
 #else
 #    include <dlfcn.h>
 #    define Sys_LoadLibrary(f)   dlopen(f, RTLD_NOW)

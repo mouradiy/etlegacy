@@ -43,6 +43,7 @@
 #include "GLES/gl.h"
 
 #include "GLES/glext.h"
+#include "tr_webgl.h"
 #ifndef GL_RGBA4
 #define GL_RGBA4                0x8056
 #endif

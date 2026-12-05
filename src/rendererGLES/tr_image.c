@@ -831,7 +831,9 @@ static void Upload32(unsigned *data,
 	}
 	R_LightScaleTexture(scaledBuffer, scaled_width, scaled_height, !mipmap);
 
+#ifndef __EMSCRIPTEN__
 	glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, (mipmap) ? GL_TRUE : GL_FALSE);
+#endif
 
 	// and now, convert if needed and upload
 	// GLES doesn't do conversion itself, so we have to handle that
@@ -868,6 +870,16 @@ static void Upload32(unsigned *data,
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, scaled_width, scaled_height, 0, GL_RGBA, GL_UNSIGNED_BYTE, scaledBuffer);
 		break;
 	}
+
+#ifdef __EMSCRIPTEN__
+	// WebGL has no GL_GENERATE_MIPMAP texture parameter; without mip levels a
+	// mipmapped texture is incomplete and samples black
+	if (mipmap)
+	{
+		extern void glGenerateMipmap(GLenum target);
+		glGenerateMipmap(GL_TEXTURE_2D);
+	}
+#endif
 
 	*pUploadWidth  = scaled_width;
 	*pUploadHeight = scaled_height;

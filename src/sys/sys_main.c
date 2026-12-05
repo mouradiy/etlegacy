@@ -1301,6 +1301,50 @@ static void Sys_BrowserFrame(void)
 }
 
 /**
+ * @brief Load a mod library as a fresh WebAssembly instance.
+ *
+ * A map change unloads and reloads the mods, and they expect clean globals
+ * when they come back. Emscripten keeps every side module alive and reuses it
+ * when the same path is opened again, so each load goes through a copy with a
+ * unique name. The old instance's memory is not returned (a few MB per load).
+ */
+void *Sys_LoadLibrary(const char *library)
+{
+	static int loadCount = 0;
+	char       copyPath[MAX_OSPATH];
+	FILE       *in, *out;
+	char       buf[65536];
+	size_t     n;
+	const char *base = strrchr(library, '/');
+
+	in = fopen(library, "rb");
+	if (!in)
+	{
+		// Don't dlopen() a missing file: Emscripten remembers the failed name and
+		// returns a handle with no symbols when it is opened again.
+		return NULL;
+	}
+
+	mkdir("/tmp", 0777);
+	Com_sprintf(copyPath, sizeof(copyPath), "/tmp/%d-%s", ++loadCount, base ? base + 1 : library);
+	out = fopen(copyPath, "wb");
+	if (!out)
+	{
+		fclose(in);
+		return NULL;
+	}
+	while ((n = fread(buf, 1, sizeof(buf), in)) > 0)
+	{
+		fwrite(buf, 1, n, out);
+	}
+	fclose(in);
+	fclose(out);
+
+	Com_DPrintf("Sys_LoadLibrary: %s as %s\n", library, copyPath);
+	return dlopen(copyPath, RTLD_NOW);
+}
+
+/**
  * @brief Lets the web page queue console commands, e.g. Module.ccall('etl_command', null, ['string'], ['connect host'])
  */
 EMSCRIPTEN_KEEPALIVE void etl_command(const char *text)
