@@ -253,7 +253,7 @@ int dll_trap_CvarSetDescription;
  * @param arg6 - unused
  * @return
  */
-Q_EXPORT intptr_t vmMain(intptr_t command, intptr_t arg0, intptr_t arg1, intptr_t arg2, intptr_t arg3, intptr_t arg4, intptr_t arg5, intptr_t arg6)
+Q_EXPORT intptr_t vmMain(intptr_t command, intptr_t arg0, intptr_t arg1, intptr_t arg2, intptr_t arg3, intptr_t arg4, intptr_t arg5, intptr_t arg6 VM_MAIN_PAD_FROM7)
 {
 	switch (command)
 	{

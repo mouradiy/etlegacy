@@ -48,6 +48,17 @@
 #include "sdl_icon.h"
 #include "sdl_splash.h"
 
+#ifdef __EMSCRIPTEN__
+// Built with -sGL_ENABLE_GET_PROC_ADDRESS=0: the GL emulation layer cannot hand
+// out function pointers, and the renderer links GL directly, so SDL's lookup
+// only needs to exist.
+void *eglGetProcAddress(const char *procname)
+{
+	(void)procname;
+	return NULL;
+}
+#endif
+
 #ifdef __APPLE__
 #define MACOS_X_GAMMA_RESET_FIX
 #ifdef MACOS_X_GAMMA_RESET_FIX

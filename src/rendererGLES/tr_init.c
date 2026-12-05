@@ -195,8 +195,14 @@ static void InitOpenGL(void)
 
 		char glConfigString[1024] = { 0 };
 		Info_SetValueForKey(glConfigString, "type", "opengl");
+#ifdef __EMSCRIPTEN__
+		// WebGL 1 (ES 2.0); the GLES 1.1 fixed-function calls are emulated on top
+		Info_SetValueForKey(glConfigString, "major", "2");
+		Info_SetValueForKey(glConfigString, "minor", "0");
+#else
 		Info_SetValueForKey(glConfigString, "major", "1");
 		Info_SetValueForKey(glConfigString, "minor", "1");
+#endif
 
 		// If we are using FBO's then disable multisampling on the main screen buffer
 		Info_SetValueForKey(glConfigString, "samples", va("%d", r_ext_multisample->integer));

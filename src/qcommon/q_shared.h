@@ -287,6 +287,17 @@ static ID_INLINE float idSqrt(float x)
 #define CPUSTRING   "web-wasm32"
 #endif
 
+// WebAssembly checks the exact signature of indirect calls, so a mod's vmMain
+// must take all 16 arguments that VM_Call passes (see VM_EntryPoint_t).
+#ifdef __EMSCRIPTEN__
+#define VM_MAIN_PAD_FROM7  , intptr_t vmPad7, intptr_t vmPad8, intptr_t vmPad9, intptr_t vmPad10, intptr_t vmPad11, VM_MAIN_PAD_FROM12_ARGS
+#define VM_MAIN_PAD_FROM12 , VM_MAIN_PAD_FROM12_ARGS
+#define VM_MAIN_PAD_FROM12_ARGS intptr_t vmPad12, intptr_t vmPad13, intptr_t vmPad14, intptr_t vmPad15
+#else
+#define VM_MAIN_PAD_FROM7
+#define VM_MAIN_PAD_FROM12
+#endif
+
 //======================= LINUX DEFINES =================================
 
 // the mac compiler can't handle >32k of locals, so we

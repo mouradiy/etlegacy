@@ -72,7 +72,7 @@ if(BUILD_CLIENT)
 
 	if(FEATURE_RENDERER_GLES AND EMSCRIPTEN)
 		# GLES1 fixed-function renderer on WebGL via Emscripten's legacy GL emulation
-		target_link_options(renderer_gles_libraries INTERFACE -sLEGACY_GL_EMULATION=1 -sGL_FFP_ONLY=1)
+		target_link_options(renderer_gles_libraries INTERFACE -sLEGACY_GL_EMULATION=1 -sGL_FFP_ONLY=1 -sGL_ENABLE_GET_PROC_ADDRESS=0)
 	elseif(FEATURE_RENDERER_GLES)
 		find_package(GLES REQUIRED)
 		target_link_libraries(renderer_gles_libraries INTERFACE ${GLES_LIBRARY})

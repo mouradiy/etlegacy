@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ET: Legacy — Web</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 14px system-ui, sans-serif; overflow: hidden; }
+  #canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #000c; }
+  #overlay.hidden { display: none; }
+  #bar { width: min(420px, 80vw); height: 6px; background: #333; border-radius: 3px; overflow: hidden; }
+  #bar > div { height: 100%; width: 0; background: #c33; transition: width .2s; }
+  #status { min-height: 1.2em; }
+  #log { position: fixed; left: 8px; bottom: 8px; max-width: 60vw; max-height: 30vh; overflow: auto; font: 11px ui-monospace, monospace; color: #8f8; white-space: pre-wrap; pointer-events: none; opacity: .8; }
+  button { font: inherit; padding: 8px 18px; background: #c33; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+<div id="overlay">
+  <h1>ET: Legacy</h1>
+  <div id="bar"><div></div></div>
+  <div id="status">Loading…</div>
+  <button id="play" hidden>Play</button>
+</div>
+<pre id="log"></pre>
+<script src="loader.js"></script>
+</body>
+</html>
